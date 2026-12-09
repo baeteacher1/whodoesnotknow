@@ -117,6 +117,8 @@ setPersistence(auth, browserSessionPersistence)
   .then(() => signInAnonymously(auth))
   .catch((e) => { console.error(e); app.innerHTML = '<p class="center">연결에 실패했어요. 새로고침해 주세요.</p>'; });
 onAuthStateChanged(auth, (u) => { if (u) { uid = u.uid; render(); } });
+// 처음 온 사람에게는 게임 방법을 먼저 보여줘요
+try { if (!localStorage.getItem('seenHelp')) { modal = { type: 'help' }; localStorage.setItem('seenHelp', '1'); } } catch (e) {}
 fetch('words.json').then((r) => r.json()).then((d) => { WORDS = d; render(); })
   .catch(() => { app.innerHTML = '<p class="center">단어를 불러오지 못했어요. 새로고침해 주세요.</p>'; });
 
@@ -138,7 +140,10 @@ function homeHTML() {
   <div class="center"><span class="pill">쉿! 한 명은 몰라요</span></div>
   <img src="bae.png" alt="배 캐릭터" style="width:200px;height:200px;margin:0 auto;display:block;border-radius:40px">
   <h1 class="logo" style="margin-top:-8px">누가 모르게?</h1>
-  <p class="muted center" style="margin:0">제시어를 모르는 친구를 찾아라!</p>
+  <div class="box" style="padding:12px 14px;border-width:3px">
+    <p style="margin:0;font-size:15px;line-height:1.55;text-align:center">친구들과 함께하는 <b style="font-weight:400;color:#C98A10">말하기 추리 게임</b>이에요.<br>모두 같은 제시어를 받지만, 딱 한 명 <b style="font-weight:400;color:#C98A10">라이어</b>만 몰라요.<br>말로 설명하고 토론해서 라이어를 찾아보세요!</p>
+  </div>
+  <button class="btn white sm" data-act="help">게임 방법 보기</button>
   <div class="col" style="margin-top:8px">
     <label for="nick" style="font-size:16px">번호 혹은 이름</label>
     <input id="nick" maxlength="8" autocomplete="off" placeholder="예: 12번 혹은 배쌤" value="${esc(homeName)}">
@@ -147,8 +152,7 @@ function homeHTML() {
   <div class="row">
     <input id="code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="방 코드 4자리" aria-label="방 코드" value="${esc(homeCode)}" style="flex:1;min-width:0;letter-spacing:3px">
     <button class="btn green" data-act="join" style="width:96px">입장</button>
-  </div>
-  <div class="center" style="margin-top:auto"><button class="link" data-act="help">게임 방법 보기</button></div>`;
+  </div>`;
 }
 
 function lobbyHTML() {
@@ -203,7 +207,7 @@ function gameHTML() {
   if (st === 'desc') {
     const cur = g.order[g.turn];
     let nx = g.turn + 1; while (nx < g.order.length && !ps[g.order[nx]]) nx++;
-    const canSkip = cur === uid || isHost();
+    const canSkip = cur === uid;
     panel = `
     <div class="box dark" style="display:flex;flex-direction:column;gap:12px;padding:16px 18px">
       <div class="row" style="align-items:center;justify-content:space-between">
