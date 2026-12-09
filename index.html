@@ -9,7 +9,7 @@
 <style>
 :root{--bg:#FEF3E0;--line:#F5DDB8;--brown:#5A3A28;--dark:#3B2418;--soft:#7A5A44;--yellow:#F0B43C;--green:#7CC66A;--paper:#FFFDF8;--red:#C8553D}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%}
+html,body{margin:0;min-height:100%;overflow-x:hidden}
 body{font-family:'Jua',sans-serif;color:var(--brown);background-color:var(--bg);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px;-webkit-tap-highlight-color:transparent}
 #app{max-width:440px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:24px 20px 28px;display:flex;flex-direction:column;gap:14px}
 button{font-family:inherit;cursor:pointer;color:inherit}
@@ -58,6 +58,8 @@ input,select{font-family:inherit;color:var(--brown);border:3px solid var(--brown
 .seg button.on{background:var(--yellow);color:var(--dark)}
 .lbl{width:76px;flex:none;font-size:16px}
 .modal{position:fixed;inset:0;background:rgba(59,36,24,.55);display:flex;align-items:center;justify-content:center;padding:24px;z-index:10}
+.modal .row{flex-direction:column-reverse}
+.modal .btn{height:auto;min-height:52px;padding:8px 12px;white-space:normal}
 .modal .box{width:100%;max-width:380px;background:var(--bg);display:flex;flex-direction:column;gap:12px;text-align:center;max-height:90vh;overflow:auto}
 .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--dark);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:16px;z-index:20;max-width:90vw;text-align:center}
 .help p{margin:0;text-align:left;font-size:15px;line-height:1.55}
